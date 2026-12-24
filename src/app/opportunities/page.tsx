@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { volunteerBenefits, volunteerRoles } from "@/data/opportunities";
 import { siteConfig } from "@/data/site";
+import { VolunteerRoleCards } from "@/components/opportunities/VolunteerRoleCards";
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
@@ -9,7 +11,7 @@ import { createPageMetadata } from "@/lib/metadata";
 export const metadata = createPageMetadata({
   title: "Volunteer Opportunities & Open Adverts",
   description:
-    "Join Human-Centred Net Zero & Sustainability Solutions Ltd. as a volunteer. We are recruiting volunteers in Project Writing and Development of AI Models.",
+    "Join Human-Centred Net Zero & Sustainability Solutions Ltd. as a volunteer across Project Development & Grant Writing, AI & ML, Software Development, Data Science, Carbon Accounting Research, and Human Resources.",
   path: "/opportunities",
 });
 
@@ -30,16 +32,19 @@ export default function OpportunitiesPage() {
         <div className="relative z-10 mx-auto max-w-3xl text-center">
           <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-warm-light backdrop-blur-sm">
             <span className="h-2 w-2 rounded-full bg-warm-light animate-pulse" />
-            Now Hiring Volunteers
+            Now Hiring Volunteers • 6 Open Areas
           </span>
           <h1 className="font-heading text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
             Volunteer With HUNEZ &amp; Help Shape Practical Net Zero Action
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
             We are inviting passionate, talented volunteers to join{" "}
-            {siteConfig.fullName} in two key areas:{" "}
-            <strong className="text-white">Project Writing</strong> and{" "}
-            <strong className="text-white">Development of AI Models</strong>.
+            {siteConfig.fullName} across six key areas spanning{" "}
+            <strong className="text-white">
+              grant writing, AI &amp; ML, software development, data science,
+              carbon accounting research, and human resources
+            </strong>
+            .
           </p>
 
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -48,7 +53,7 @@ export default function OpportunitiesPage() {
               variant="warm"
               className="w-full sm:w-auto shadow-lg shadow-warm/25"
             >
-              View Open Roles
+              Explore All 6 Roles
             </Button>
             <Button
               href="/contact?intent=volunteer"
@@ -71,143 +76,89 @@ export default function OpportunitiesPage() {
         </div>
       </SectionWrapper>
 
-      {/* Open Roles Section */}
+      {/* Volunteering Areas Summary Table */}
       <CurvedTransition fillColor="#F5F2EB" variant="smooth-curve" />
-      <SectionWrapper id="open-roles" className="pt-12 pb-20">
+      <SectionWrapper className="pt-12 pb-8">
         <SectionHeading
-          title="Current Volunteer Adverts"
-          subtitle="Explore our two open volunteer opportunities below. Select a role to apply directly through our contact form or email your CV and a short note of interest."
+          title="Volunteering Areas at a Glance"
+          subtitle="A quick overview of our six open volunteering areas, their potential activities, and current recruitment priority. Click any area to jump straight to its role card."
           align="center"
         />
 
-        <div className="mx-auto mt-12 grid max-w-6xl gap-8 lg:grid-cols-2">
-          {volunteerRoles.map((role, index) => (
-            <article
-              key={role.id}
-              id={role.id}
-              className="flex flex-col rounded-[2rem] border border-olive/20 bg-white p-7 shadow-executive transition-all duration-300 hover:-translate-y-1 hover:border-forest/30 hover:shadow-xl sm:p-9"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2 rounded-full bg-forest/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-forest">
-                  {role.category}
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-warm/15 px-3 py-1 text-xs font-bold text-warm">
-                  <span className="h-1.5 w-1.5 rounded-full bg-warm" />
-                  {role.badge}
-                </span>
-              </div>
-
-              <div className="mt-5 flex items-start gap-4">
-                <div
-                  aria-hidden="true"
-                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-forest text-white shadow-md"
-                >
-                  {index === 0 ? (
-                    <svg
-                      className="h-6 w-6"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      strokeWidth={1.75}
-                      stroke="currentColor"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zM19.5 7.125L16.862 4.487M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"
-                      />
-                    </svg>
-                  ) : (
-                    <svg
-                      className="h-6 w-6"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      strokeWidth={1.75}
-                      stroke="currentColor"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25zm.75-12h9v9h-9v-9z"
-                      />
-                    </svg>
-                  )}
-                </div>
-                <div>
-                  <h2 className="font-heading text-2xl font-extrabold text-forest">
-                    {role.title}
-                  </h2>
-                  <p className="mt-1 text-xs font-semibold text-charcoal/65">
-                    {role.type} • {role.location} • {role.commitment}
-                  </p>
-                </div>
-              </div>
-
-              <p className="mt-5 text-sm leading-relaxed text-charcoal/80">
-                {role.summary}
-              </p>
-
-              <div className="mt-6 space-y-5 border-t border-forest/10 pt-5 text-sm">
-                <div>
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-forest">
-                    Key Responsibilities
-                  </h3>
-                  <ul className="mt-2.5 space-y-2 text-charcoal/80">
-                    {role.responsibilities.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5">
-                        <span className="mt-1 text-forest font-bold">✓</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div>
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-forest">
-                    What We&apos;re Looking For
-                  </h3>
-                  <ul className="mt-2.5 space-y-2 text-charcoal/80">
-                    {role.requirements.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5">
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-warm" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div>
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-forest">
-                    What You&apos;ll Gain
-                  </h3>
-                  <ul className="mt-2.5 space-y-2 text-charcoal/80">
-                    {role.whatYouGain.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5">
-                        <span className="mt-1 text-olive font-bold">★</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              <div className="mt-8 flex flex-col gap-3 pt-2 sm:flex-row">
-                <Button
-                  href={`/contact?intent=volunteer&topic=${encodeURIComponent(role.title)}`}
-                  variant="warm"
-                  className="flex-1"
-                >
-                  Apply for This Role →
-                </Button>
-                <a
-                  href={`mailto:${siteConfig.email}?subject=${encodeURIComponent(`Volunteer Application: ${role.title}`)}`}
-                  className="inline-flex items-center justify-center rounded-full border-2 border-forest/20 px-5 py-3 text-sm font-bold text-forest transition-colors hover:border-forest hover:bg-forest/5"
-                >
-                  Email Directly
-                </a>
-              </div>
-            </article>
-          ))}
+        <div className="mx-auto mt-10 max-w-6xl overflow-hidden rounded-3xl border border-olive/20 bg-white shadow-executive">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[680px] text-left text-sm">
+              <thead className="bg-forest text-white">
+                <tr>
+                  <th className="w-16 px-5 py-4 text-xs font-bold uppercase tracking-wider">
+                    No.
+                  </th>
+                  <th className="px-5 py-4 text-xs font-bold uppercase tracking-wider">
+                    Volunteering Area
+                  </th>
+                  <th className="px-5 py-4 text-xs font-bold uppercase tracking-wider">
+                    Potential Activities
+                  </th>
+                  <th className="w-36 px-5 py-4 text-xs font-bold uppercase tracking-wider">
+                    Priority
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-forest/10">
+                {volunteerRoles.map((role) => (
+                  <tr
+                    key={role.id}
+                    className="transition-colors hover:bg-sage/40"
+                  >
+                    <td className="px-5 py-4 font-bold text-forest">
+                      {role.number}
+                    </td>
+                    <td className="px-5 py-4 font-bold text-forest">
+                      <Link
+                        href={`#${role.id}`}
+                        className="underline-offset-2 hover:text-warm hover:underline"
+                      >
+                        {role.title}
+                      </Link>
+                    </td>
+                    <td className="px-5 py-4 text-charcoal/80">
+                      {role.potentialActivities}
+                    </td>
+                    <td className="px-5 py-4">
+                      <span
+                        className={
+                          role.priority === "Very high"
+                            ? "inline-flex items-center gap-1.5 rounded-full bg-warm/15 px-3 py-1 text-xs font-bold text-warm whitespace-nowrap"
+                            : "inline-flex items-center gap-1.5 rounded-full bg-forest/10 px-3 py-1 text-xs font-bold text-forest whitespace-nowrap"
+                        }
+                      >
+                        <span
+                          className={
+                            role.priority === "Very high"
+                              ? "h-1.5 w-1.5 rounded-full bg-warm"
+                              : "h-1.5 w-1.5 rounded-full bg-forest"
+                          }
+                        />
+                        {role.priority}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
+      </SectionWrapper>
+
+      {/* Compact Expandable Role Cards Section */}
+      <SectionWrapper id="open-roles" className="pt-10 pb-20">
+        <SectionHeading
+          title="Detailed Volunteer Role Adverts"
+          subtitle="Click View Details on any role to expand its full responsibilities, requirements, and benefits, or apply directly."
+          align="center"
+        />
+
+        <VolunteerRoleCards roles={volunteerRoles} />
       </SectionWrapper>
 
       {/* Why Volunteer Section */}
@@ -247,11 +198,10 @@ export default function OpportunitiesPage() {
                 Ready to Contribute Your Skills?
               </h2>
               <p className="text-sm leading-relaxed text-white/85 sm:text-base">
-                Send us a brief introduction mentioning which role interests you
-                (<strong className="text-white">Project Writing</strong> or{" "}
-                <strong className="text-white">Development of AI Models</strong>
-                ), your background or relevant links (e.g. portfolio, writing
-                samples, or GitHub), and your typical availability.
+                Send us a brief introduction mentioning which volunteering area
+                interests you, your background or relevant links (e.g.
+                portfolio, writing samples, or GitHub), and your typical
+                availability.
               </p>
               <p className="text-xs text-white/70">
                 Or email directly:{" "}
@@ -278,4 +228,3 @@ export default function OpportunitiesPage() {
     </>
   );
 }
-

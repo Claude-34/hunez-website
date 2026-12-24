@@ -21,7 +21,7 @@ export function Header() {
               aria-hidden="true"
               className="h-1.5 w-1.5 rounded-full bg-warm-light animate-pulse"
             />
-            Now Hiring Volunteers: Project Writing &amp; Development of AI Models
+            Now Hiring Volunteers: 6 Open Areas — Grant Writing, AI/ML, Software, Data, Carbon &amp; HR
           </span>
           <Link
             href="/opportunities"

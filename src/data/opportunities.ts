@@ -1,8 +1,11 @@
 export interface VolunteerRole {
   id: string;
+  number: number;
   slug: string;
   title: string;
   category: string;
+  potentialActivities: string;
+  priority: "Very high" | "High" | "Medium";
   badge: string;
   commitment: string;
   location: string;
@@ -15,63 +18,207 @@ export interface VolunteerRole {
 
 export const volunteerRoles: VolunteerRole[] = [
   {
-    id: "project-writing",
-    slug: "project-writing-volunteer",
-    title: "Project Writing Volunteer",
+    id: "project-development-and-grant-writing",
+    number: 1,
+    slug: "project-development-and-grant-writing",
+    title: "Project Development and Grant Writing",
     category: "Research & Proposals",
-    badge: "Open Volunteer Role",
+    potentialActivities:
+      "Funding research, concept development, proposal reviews and project design",
+    priority: "Very high",
+    badge: "Priority: Very High",
     commitment: "Flexible • Part-Time",
     location: "Remote / Hybrid",
     type: "Volunteer",
     summary:
-      "Support Human-Centred Net Zero & Sustainability Solutions Ltd. in developing clear, compelling project proposals, grant concepts, sustainability briefs, and structured project documentation that turn science-led ideas into funded, practical action.",
+      "Support Human-Centred Net Zero & Sustainability Solutions Ltd. in turning sustainability ideas into well-structured, fundable projects through funding research, concept development, proposal reviews, and practical project design.",
     responsibilities: [
-      "Draft and edit project proposals, concept notes, and funding or grant applications for sustainability initiatives.",
-      "Translate environmental research and field insights into clear, accessible project plans for SMEs and partners.",
-      "Structure objectives, timelines, deliverables, and impact narratives across ongoing projects.",
-      "Collaborate with our interdisciplinary team to review, proofread, and refine written reports and communications.",
+      "Conduct funding and grant research to identify relevant sustainability, net zero, and SME support opportunities.",
+      "Support concept development, project design, and structured logical frameworks.",
+      "Draft, edit, and review project proposals, concept notes, and funding submissions.",
+      "Align objectives, deliverables, timelines, and impact narratives with funder and partner criteria.",
     ],
     requirements: [
       "Strong written English with clear, structured, and persuasive communication skills.",
-      "Interest in sustainability, climate action, net zero, or social/environmental impact projects.",
-      "Ability to research topics carefully, synthesise information, and meet agreed milestones.",
-      "Experience in academic writing, proposal drafting, NGO/SME documentation, or grant writing is an advantage.",
+      "Interest in sustainability, climate action, net zero, or social and environmental impact projects.",
+      "Ability to research carefully, synthesise information, and meet agreed milestones.",
+      "Prior experience in proposal drafting, grant writing, or project design is an advantage.",
     ],
     whatYouGain: [
       "Hands-on experience developing real sustainability and net zero project proposals.",
       "Interdisciplinary mentorship spanning environmental science, anthropology, and business strategy.",
-      "Strong portfolio pieces and verifiable volunteering reference upon contribution.",
+      "Strong portfolio pieces and a verifiable volunteering reference reflecting your contribution.",
       "Flexible remote collaboration that fits around studies or other commitments.",
     ],
   },
   {
-    id: "ai-model-development",
-    slug: "ai-model-development-volunteer",
-    title: "AI Model Development Volunteer",
-    category: "AI & Data Science",
-    badge: "Open Volunteer Role",
+    id: "artificial-intelligence-and-machine-learning",
+    number: 2,
+    slug: "artificial-intelligence-and-machine-learning",
+    title: "Artificial Intelligence and Machine Learning",
+    category: "AI & ML",
+    potentialActivities:
+      "Experimental predictive models, recommendation systems and sustainability algorithms",
+    priority: "Very high",
+    badge: "Priority: Very High",
     commitment: "Flexible • Part-Time",
     location: "Remote / Hybrid",
     type: "Volunteer",
     summary:
-      "Help design, prototype, and refine practical AI models and data-driven tools that make carbon reduction, sustainability guidance, and environmental insights simpler and more accessible for SMEs worldwide.",
+      "Help build and explore experimental predictive models, recommendation systems, and sustainability algorithms that make net zero decision-making smarter, clearer, and more accessible for SMEs.",
     responsibilities: [
-      "Prototype, train, fine-tune, or evaluate AI and machine learning models supporting sustainability workflows.",
-      "Prepare, clean, and structure environmental, business, or text datasets with attention to accuracy and reliability.",
-      "Explore practical use cases such as emissions insight helpers, document analysis, and decision-support assistants.",
-      "Document model methodology, limitations, evaluation results, and responsible AI considerations clearly.",
+      "Design and prototype experimental predictive models for sustainability and emissions insights.",
+      "Explore recommendation systems that suggest practical carbon reduction actions for businesses.",
+      "Develop, evaluate, and iterate on sustainability algorithms with clear performance metrics.",
+      "Document model methodology, assumptions, limitations, and responsible AI considerations.",
     ],
     requirements: [
-      "Practical foundation in Python and common ML/AI libraries (such as scikit-learn, PyTorch, TensorFlow, or LLM frameworks).",
-      "Curiosity about applying AI responsibly to climate, environmental, and SME sustainability challenges.",
-      "Comfort with version control (Git), reproducible notebooks or scripts, and structured problem-solving.",
-      "Interest in NLP, RAG systems, forecasting, or evaluation pipelines is a welcome bonus.",
+      "Practical foundation in Python and ML/AI libraries (e.g. scikit-learn, PyTorch, TensorFlow, or LLM frameworks).",
+      "Interest in applying AI and machine learning responsibly to climate and SME sustainability challenges.",
+      "Comfort with Git, reproducible notebooks or scripts, and structured experimentation.",
+      "Familiarity with forecasting, recommender systems, NLP, or evaluation pipelines is a welcome bonus.",
     ],
     whatYouGain: [
-      "Opportunity to build applied, human-centred AI solutions for real-world sustainability challenges.",
-      "Direct collaboration with sustainability researchers and consultants on meaningful problem statements.",
+      "Opportunity to build applied, human-centred AI solutions for real-world sustainability problems.",
+      "Collaboration with sustainability researchers and consultants on meaningful experimental use cases.",
       "Portfolio-ready technical contributions and a verifiable volunteering reference.",
-      "Flexible, remote-friendly schedule with room for creative technical initiative.",
+      "Flexible, remote-friendly schedule with room for technical creativity.",
+    ],
+  },
+  {
+    id: "software-and-application-development",
+    number: 3,
+    slug: "software-and-application-development",
+    title: "Software and Application Development",
+    category: "Engineering",
+    potentialActivities:
+      "Experimental web applications, dashboard prototypes and API demonstrations",
+    priority: "Very high",
+    badge: "Priority: Very High",
+    commitment: "Flexible • Part-Time",
+    location: "Remote / Hybrid",
+    type: "Volunteer",
+    summary:
+      "Turn sustainability concepts and data insights into usable digital tools by building experimental web applications, interactive dashboard prototypes, and API demonstrations.",
+    responsibilities: [
+      "Build experimental web applications and interactive user interfaces for SME sustainability tools.",
+      "Create dashboard prototypes to present carbon metrics, progress tracking, and recommendations.",
+      "Develop and document API demonstrations integrating data, models, or external services.",
+      "Collaborate with AI, data, and sustainability contributors using clean, maintainable code.",
+    ],
+    requirements: [
+      "Experience with modern web development (e.g. TypeScript/JavaScript, React, Next.js, or Python APIs).",
+      "Comfort working with REST/JSON APIs, responsive UI layout, and Git version control.",
+      "Attention to usability, accessibility, and practical problem-solving for non-technical users.",
+      "Interest in climate tech, data dashboards, or rapid prototyping is a strong plus.",
+    ],
+    whatYouGain: [
+      "Real-world full-stack or frontend prototyping experience on sustainability products.",
+      "Cross-disciplinary collaboration with AI, data science, and sustainability specialists.",
+      "Tangible deployed demos or code samples for your portfolio plus a volunteering reference.",
+      "Flexible remote contribution designed around your existing commitments.",
+    ],
+  },
+  {
+    id: "data-science-and-analytics",
+    number: 4,
+    slug: "data-science-and-analytics",
+    title: "Data Science and Analytics",
+    category: "Data & Insights",
+    potentialActivities:
+      "Data cleaning, statistical analysis, visualisation and exploratory modelling",
+    priority: "Very high",
+    badge: "Priority: Very High",
+    commitment: "Flexible • Part-Time",
+    location: "Remote / Hybrid",
+    type: "Volunteer",
+    summary:
+      "Transform raw environmental, operational, and research datasets into clear, trustworthy evidence through data cleaning, statistical analysis, visualisation, and exploratory modelling.",
+    responsibilities: [
+      "Clean, validate, and structure environmental, survey, and business activity datasets.",
+      "Perform statistical analysis to uncover trends, patterns, and key emission drivers.",
+      "Design clear visualisations and summary charts for reports, presentations, and prototypes.",
+      "Conduct exploratory modelling to support research briefs and future AI/ML workflows.",
+    ],
+    requirements: [
+      "Comfort working with data tools such as Python (pandas, numpy), R, SQL, or spreadsheets.",
+      "Solid understanding of descriptive and inferential statistics and data quality checks.",
+      "Ability to communicate analytical findings clearly to both technical and non-technical audiences.",
+      "Experience with visualisation tools (e.g. matplotlib, Plotly, Power BI, or Tableau) is advantageous.",
+    ],
+    whatYouGain: [
+      "Hands-on experience analysing real sustainability and SME datasets.",
+      "Close collaboration with net zero researchers, AI developers, and project writers.",
+      "Strong analytical case studies for your portfolio and a verifiable volunteering reference.",
+      "Flexible remote work schedule.",
+    ],
+  },
+  {
+    id: "carbon-accounting-and-net-zero-research",
+    number: 5,
+    slug: "carbon-accounting-and-net-zero-research",
+    title: "Carbon Accounting and Net Zero Research",
+    category: "Climate Science",
+    potentialActivities:
+      "Emission factors, carbon footprint methodologies and decarbonisation pathways",
+    priority: "Very high",
+    badge: "Priority: Very High",
+    commitment: "Flexible • Part-Time",
+    location: "Remote / Hybrid",
+    type: "Volunteer",
+    summary:
+      "Strengthen the scientific rigour of our SME guidance by researching emission factors, carbon footprint methodologies, and practical decarbonisation pathways across diverse sectors.",
+    responsibilities: [
+      "Research and compile reliable, up-to-date emission factors from recognised public databases.",
+      "Review and compare carbon footprinting methodologies suitable for SMEs (e.g. Scope 1, 2, and 3).",
+      "Map practical, cost-effective decarbonisation pathways and sector-specific reduction actions.",
+      "Synthesise findings into structured research notes, tool inputs, and client-ready guidance.",
+    ],
+    requirements: [
+      "Academic background or strong interest in environmental science, carbon management, energy, or sustainability.",
+      "Careful attention to accuracy, source citation, units, and methodological transparency.",
+      "Ability to digest technical standards and translate them into plain, practical language.",
+      "Familiarity with GHG Protocol, ISO 14064, or UK/international emission factors is a bonus.",
+    ],
+    whatYouGain: [
+      "Direct exposure to applied carbon accounting and SME net zero advisory research.",
+      "Opportunity to shape science-led tools, content, and real decarbonisation frameworks.",
+      "Mentorship from interdisciplinary sustainability specialists and a volunteering reference.",
+      "Flexible remote participation.",
+    ],
+  },
+  {
+    id: "human-resources",
+    number: 6,
+    slug: "human-resources",
+    title: "Human Resources",
+    category: "People & Operations",
+    potentialActivities:
+      "Volunteer recruitment, onboarding, coordination, engagement and HR documentation",
+    priority: "Very high",
+    badge: "Priority: Very High",
+    commitment: "Flexible • Part-Time",
+    location: "Remote / Hybrid",
+    type: "Volunteer",
+    summary:
+      "Help build a welcoming, well-organised, and human-centred volunteer community by supporting recruitment, onboarding, team coordination, engagement, and people-focused policies.",
+    responsibilities: [
+      "Assist with drafting role adverts, screening volunteer applications, and coordinating interviews.",
+      "Support smooth volunteer onboarding, role clarity, and welcome documentation.",
+      "Help foster team engagement, regular check-ins, and recognition of volunteer contributions.",
+      "Contribute to practical HR templates, volunteer agreements, and people-operations guides.",
+    ],
+    requirements: [
+      "Strong interpersonal, organisational, and empathetic communication skills.",
+      "Interest in people management, HR, organisational development, or volunteer coordination.",
+      "Discretion and professionalism when handling applicant and team information.",
+      "Prior HR, recruitment, administration, or community coordination experience is an advantage.",
+    ],
+    whatYouGain: [
+      "Practical HR and talent-coordination experience in a growing international consultancy.",
+      "Direct involvement in shaping a collaborative, human-centred remote team culture.",
+      "Verifiable volunteering reference and tangible people-operations experience.",
+      "Flexible part-time remote involvement.",
     ],
   },
 ];
@@ -95,7 +242,6 @@ export const volunteerBenefits = [
   {
     title: "Experience & References",
     description:
-      "Build tangible project writing or applied AI portfolio experience and receive a reference reflecting your contributions.",
+      "Build tangible portfolio experience across writing, AI, software, data, carbon research, or HR, with a reference reflecting your contribution.",
   },
 ];
-

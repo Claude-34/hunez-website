@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { VolunteerAdvertSection } from "./VolunteerAdvertSection";
 
 describe("VolunteerAdvertSection", () => {
-  it("renders the advert banner and links to both volunteer roles", () => {
+  it("renders the advert banner and links to all 6 volunteer areas", () => {
     render(<VolunteerAdvertSection />);
 
     expect(
@@ -17,12 +17,42 @@ describe("VolunteerAdvertSection", () => {
     ).toHaveAttribute("href", "/opportunities");
 
     expect(
-      screen.getByRole("link", { name: /Project Writing Volunteer/i }),
-    ).toHaveAttribute("href", "/opportunities#project-writing");
-
+      screen.getByRole("link", {
+        name: /Project Development and Grant Writing/i,
+      }),
+    ).toHaveAttribute(
+      "href",
+      "/opportunities#project-development-and-grant-writing",
+    );
     expect(
-      screen.getByRole("link", { name: /AI Model Development Volunteer/i }),
-    ).toHaveAttribute("href", "/opportunities#ai-model-development");
+      screen.getByRole("link", {
+        name: /Artificial Intelligence and Machine Learning/i,
+      }),
+    ).toHaveAttribute(
+      "href",
+      "/opportunities#artificial-intelligence-and-machine-learning",
+    );
+    expect(
+      screen.getByRole("link", {
+        name: /Software and Application Development/i,
+      }),
+    ).toHaveAttribute(
+      "href",
+      "/opportunities#software-and-application-development",
+    );
+    expect(
+      screen.getByRole("link", { name: /Data Science and Analytics/i }),
+    ).toHaveAttribute("href", "/opportunities#data-science-and-analytics");
+    expect(
+      screen.getByRole("link", {
+        name: /Carbon Accounting and Net Zero Research/i,
+      }),
+    ).toHaveAttribute(
+      "href",
+      "/opportunities#carbon-accounting-and-net-zero-research",
+    );
+    expect(
+      screen.getByRole("link", { name: /Human Resources/i }),
+    ).toHaveAttribute("href", "/opportunities#human-resources");
   });
 });
-

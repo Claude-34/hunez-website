@@ -88,8 +88,8 @@ export function ContactForm() {
       {isVolunteer && !topicParam && (
         <p className="rounded-md bg-forest/10 px-4 py-3 text-sm text-forest font-medium">
           Submitting a <strong>Volunteer Application</strong> — please mention
-          whether you are interested in Project Writing, Development of AI
-          Models, or both.
+          which volunteering area(s) interest you (e.g. Grant Writing, AI &amp;
+          ML, Software, Data Science, Carbon Accounting, or Human Resources).
         </p>
       )}
 

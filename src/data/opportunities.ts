@@ -240,8 +240,8 @@ export const volunteerBenefits = [
       "Contribute on a flexible, part-time basis designed to fit around university studies, research, or professional commitments.",
   },
   {
-    title: "Experience & References",
+    title: "Formal Attestation & Experience",
     description:
-      "Build tangible portfolio experience across writing, AI, software, data, carbon research, or HR, with a reference reflecting your contribution.",
+      "Build tangible portfolio experience across writing, AI, software, data, carbon research, or HR, with a formal attestation acknowledging your involvement.",
   },
 ];

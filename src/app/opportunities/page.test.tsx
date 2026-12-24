@@ -3,16 +3,27 @@ import { describe, expect, it } from "vitest";
 import OpportunitiesPage from "./page";
 
 describe("Opportunities Page", () => {
-  it("renders the summary table, all 6 volunteer role headings, and Very high priorities", () => {
+  it("renders the Pioneer Group flyer, message, all 6 role headings, and Very high priorities", () => {
     render(<OpportunitiesPage />);
 
     expect(
-      screen.getByRole("heading", { name: /Volunteer With HUNEZ/i }),
+      screen.getByRole("heading", {
+        level: 1,
+        name: /Join HUNEZ: Build Your Future While Building a Sustainable World/i,
+      }),
     ).toBeInTheDocument();
 
-    expect(screen.getByRole("table")).toBeInTheDocument();
+    expect(
+      screen.getByAltText(/Join Our Pioneer Group - HUNEZ volunteer hiring flyer/i),
+    ).toBeInTheDocument();
 
-    expect(screen.getAllByText("Very high")).toHaveLength(12);
+    expect(
+      screen.getByText(/Do not just prepare for the future\. Be part of building it\./i),
+    ).toBeInTheDocument();
+
+    expect(screen.queryByRole("table")).not.toBeInTheDocument();
+
+    expect(screen.getAllByText("Very high")).toHaveLength(6);
 
     expect(
       screen.getByRole("heading", {
@@ -39,6 +50,23 @@ describe("Opportunities Page", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { name: /Human Resources/i }),
+    ).toBeInTheDocument();
+  });
+
+  it("keeps the Pioneer Group message minimized by default and expands on click", () => {
+    render(<OpportunitiesPage />);
+
+    expect(
+      screen.queryByText(/Volunteering with/i),
+    ).not.toBeInTheDocument();
+
+    const readMoreButton = screen.getByRole("button", {
+      name: /Read Full Message/i,
+    });
+    fireEvent.click(readMoreButton);
+
+    expect(
+      screen.getByText(/more than an opportunity to contribute your time/i),
     ).toBeInTheDocument();
   });
 

@@ -1,6 +1,7 @@
-import Link from "next/link";
+import Image from "next/image";
 import { volunteerBenefits, volunteerRoles } from "@/data/opportunities";
 import { siteConfig } from "@/data/site";
+import { PioneerGroupMessage } from "@/components/opportunities/PioneerGroupMessage";
 import { VolunteerRoleCards } from "@/components/opportunities/VolunteerRoleCards";
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -11,7 +12,7 @@ import { createPageMetadata } from "@/lib/metadata";
 export const metadata = createPageMetadata({
   title: "Volunteer Opportunities & Open Adverts",
   description:
-    "Join Human-Centred Net Zero & Sustainability Solutions Ltd. as a volunteer across Project Development & Grant Writing, AI & ML, Software Development, Data Science, Carbon Accounting Research, and Human Resources.",
+    "Join HUNEZ: Build Your Future While Building a Sustainable World. Explore volunteer opportunities with Human-Centred Net Zero & Sustainability Solutions Ltd.",
   path: "/opportunities",
 });
 
@@ -32,19 +33,16 @@ export default function OpportunitiesPage() {
         <div className="relative z-10 mx-auto max-w-3xl text-center">
           <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-warm-light backdrop-blur-sm">
             <span className="h-2 w-2 rounded-full bg-warm-light animate-pulse" />
-            Now Hiring Volunteers • 6 Open Areas
+            Join Our Pioneer Group • Now Hiring Volunteers
           </span>
           <h1 className="font-heading text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
-            Volunteer With HUNEZ &amp; Help Shape Practical Net Zero Action
+            Join HUNEZ: Build Your Future While Building a Sustainable World
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-            We are inviting passionate, talented volunteers to join{" "}
-            {siteConfig.fullName} across six key areas spanning{" "}
-            <strong className="text-white">
-              grant writing, AI &amp; ML, software development, data science,
-              carbon accounting research, and human resources
-            </strong>
-            .
+            Be part of shaping <strong className="text-white">{siteConfig.fullName}</strong>{" "}
+            from its foundational stages—contributing real-world solutions across
+            sustainability, AI, software, data science, carbon research, and
+            human resources.
           </p>
 
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -53,7 +51,7 @@ export default function OpportunitiesPage() {
               variant="warm"
               className="w-full sm:w-auto shadow-lg shadow-warm/25"
             >
-              Explore All 6 Roles
+              Explore Open Roles
             </Button>
             <Button
               href="/contact?intent=volunteer"
@@ -67,91 +65,54 @@ export default function OpportunitiesPage() {
           <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-white/15 pt-6 text-xs font-medium text-white/80">
             <span>Remote &amp; Flexible</span>
             <span aria-hidden="true">•</span>
-            <span>Part-Time Commitment</span>
+            <span>Formal Attestation Provided</span>
             <span aria-hidden="true">•</span>
-            <span>Interdisciplinary Team</span>
-            <span aria-hidden="true">•</span>
-            <span>Open Globally</span>
+            <span>UK &amp; International Applicants</span>
           </div>
         </div>
       </SectionWrapper>
 
-      {/* Volunteering Areas Summary Table */}
+      {/* Flyer & Pioneer Group Narrative Section */}
       <CurvedTransition fillColor="#F5F2EB" variant="smooth-curve" />
-      <SectionWrapper className="pt-12 pb-8">
-        <SectionHeading
-          title="Volunteering Areas at a Glance"
-          subtitle="A quick overview of our six open volunteering areas, their potential activities, and current recruitment priority. Click any area to jump straight to its role card."
-          align="center"
-        />
-
-        <div className="mx-auto mt-10 max-w-6xl overflow-hidden rounded-3xl border border-olive/20 bg-white shadow-executive">
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[680px] text-left text-sm">
-              <thead className="bg-forest text-white">
-                <tr>
-                  <th className="w-16 px-5 py-4 text-xs font-bold uppercase tracking-wider">
-                    No.
-                  </th>
-                  <th className="px-5 py-4 text-xs font-bold uppercase tracking-wider">
-                    Volunteering Area
-                  </th>
-                  <th className="px-5 py-4 text-xs font-bold uppercase tracking-wider">
-                    Potential Activities
-                  </th>
-                  <th className="w-36 px-5 py-4 text-xs font-bold uppercase tracking-wider">
-                    Priority
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-forest/10">
-                {volunteerRoles.map((role) => (
-                  <tr
-                    key={role.id}
-                    className="transition-colors hover:bg-sage/40"
-                  >
-                    <td className="px-5 py-4 font-bold text-forest">
-                      {role.number}
-                    </td>
-                    <td className="px-5 py-4 font-bold text-forest">
-                      <Link
-                        href={`#${role.id}`}
-                        className="underline-offset-2 hover:text-warm hover:underline"
-                      >
-                        {role.title}
-                      </Link>
-                    </td>
-                    <td className="px-5 py-4 text-charcoal/80">
-                      {role.potentialActivities}
-                    </td>
-                    <td className="px-5 py-4">
-                      <span
-                        className={
-                          role.priority === "Very high"
-                            ? "inline-flex items-center gap-1.5 rounded-full bg-warm/15 px-3 py-1 text-xs font-bold text-warm whitespace-nowrap"
-                            : "inline-flex items-center gap-1.5 rounded-full bg-forest/10 px-3 py-1 text-xs font-bold text-forest whitespace-nowrap"
-                        }
-                      >
-                        <span
-                          className={
-                            role.priority === "Very high"
-                              ? "h-1.5 w-1.5 rounded-full bg-warm"
-                              : "h-1.5 w-1.5 rounded-full bg-forest"
-                          }
-                        />
-                        {role.priority}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+      <SectionWrapper id="pioneer-group" className="pt-12 pb-12">
+        {/* Centered Large Hiring Flyer */}
+        <div className="mx-auto max-w-3xl">
+          <div className="overflow-hidden rounded-[2rem] border-4 border-white bg-white shadow-executive">
+            <Image
+              src="/images/volunteer-hiring-flyer.jpg"
+              alt="Join Our Pioneer Group - HUNEZ volunteer hiring flyer"
+              width={1254}
+              height={1254}
+              priority
+              className="h-auto w-full object-contain"
+              sizes="(max-width: 768px) 100vw, 768px"
+            />
+          </div>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="/images/volunteer-hiring-flyer.jpg"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-forest/25 bg-white px-4 py-2 text-xs font-bold text-forest transition-colors hover:border-forest hover:bg-forest/5"
+            >
+              View Full-Size Flyer ↗
+            </a>
+            <a
+              href="/images/volunteer-hiring-flyer.jpg"
+              download="HUNEZ-Volunteer-Hiring-Flyer.jpg"
+              className="inline-flex items-center gap-1.5 rounded-full border border-warm/30 bg-warm/10 px-4 py-2 text-xs font-bold text-warm transition-colors hover:bg-warm hover:text-white"
+            >
+              Download Flyer ↓
+            </a>
           </div>
         </div>
+
+        {/* Minimized Expandable About Our Pioneer Group Card Below the Flyer */}
+        <PioneerGroupMessage />
       </SectionWrapper>
 
       {/* Compact Expandable Role Cards Section */}
-      <SectionWrapper id="open-roles" className="pt-10 pb-20">
+      <SectionWrapper id="open-roles" className="pt-4 pb-20">
         <SectionHeading
           title="Detailed Volunteer Role Adverts"
           subtitle="Click View Details on any role to expand its full responsibilities, requirements, and benefits, or apply directly."
@@ -201,7 +162,8 @@ export default function OpportunitiesPage() {
                 Send us a brief introduction mentioning which volunteering area
                 interests you, your background or relevant links (e.g.
                 portfolio, writing samples, or GitHub), and your typical
-                availability.
+                availability. Your contribution will be formally recognised
+                through an attestation acknowledging your involvement.
               </p>
               <p className="text-xs text-white/70">
                 Or email directly:{" "}

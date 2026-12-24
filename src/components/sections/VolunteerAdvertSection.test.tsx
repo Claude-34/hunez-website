@@ -3,13 +3,17 @@ import { describe, expect, it } from "vitest";
 import { VolunteerAdvertSection } from "./VolunteerAdvertSection";
 
 describe("VolunteerAdvertSection", () => {
-  it("renders the advert banner and links to all 6 volunteer areas", () => {
+  it("renders the flyer, Pioneer Group headline, and links to all 6 volunteer areas", () => {
     render(<VolunteerAdvertSection />);
 
     expect(
       screen.getByRole("heading", {
-        name: /We're Hiring Volunteers to Join Our Mission/i,
+        name: /Join HUNEZ: Build Your Future While Building a Sustainable World/i,
       }),
+    ).toBeInTheDocument();
+
+    expect(
+      screen.getByAltText(/Join Our Pioneer Group - HUNEZ volunteer hiring flyer/i),
     ).toBeInTheDocument();
 
     expect(

@@ -5,6 +5,7 @@ import { ConnectedProcess } from "@/components/sections/ConnectedProcess";
 import { ServicesPreview } from "@/components/sections/ServicesPreview";
 import { CaseStudiesSection } from "@/components/sections/CaseStudiesSection";
 // import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
+import { VolunteerAdvertSection } from "@/components/sections/VolunteerAdvertSection";
 import { PartnersSection } from "@/components/sections/PartnersSection";
 import { CTABanner } from "@/components/ui/CTABanner";
 import { CurvedTransition } from "@/components/ui/CurvedTransition";
@@ -45,6 +46,9 @@ export default function HomePage() {
       {/* 6. Testimonials (Hidden for now) */}
       {/* <CurvedTransition fillColor="#1B4332" variant="wave" />
       <TestimonialsSection /> */}
+
+      {/* Volunteer Recruitment Advert */}
+      <VolunteerAdvertSection />
 
       {/* 7. Academic & Research Partners (Clean transparent logos) */}
       <PartnersSection />

@@ -9,6 +9,8 @@ export const contactFormSchema = z.object({
   message: z.string().min(10, "Please provide a message"),
   package: z.string().optional(),
   intent: z.string().optional(),
+  topic: z.string().optional(),
+  sector: z.string().optional(),
 });
 
 export type ContactFormData = z.infer<typeof contactFormSchema>;
@@ -24,5 +26,6 @@ export const helpOptions = [
   "Outsourced Sustainability Support",
   "Packages & Pricing",
   "Free Consultation",
+  "Volunteer Application",
   "General Enquiry",
 ];

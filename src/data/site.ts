@@ -40,7 +40,7 @@ export const navigation = [
 ];
 
 export const footerLinks = {
-  nav: navigation,
+  nav: [...navigation, { label: "Opportunities", href: "/opportunities" }],
   legal: [
     { label: "Privacy Policy", href: "/privacy" },
     { label: "Cookie Policy", href: "/cookies" },

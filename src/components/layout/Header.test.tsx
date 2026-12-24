@@ -29,4 +29,10 @@ describe("Header Component Navigation", () => {
     expect(screen.getByText("E")).toBeInTheDocument();
     expect(screen.getByText("Z")).toBeInTheDocument();
   });
+
+  it("renders the volunteer hiring announcement link to /opportunities", () => {
+    render(<Header />);
+    const advertLink = screen.getByRole("link", { name: /View Advert & Apply/i });
+    expect(advertLink).toHaveAttribute("href", "/opportunities");
+  });
 });

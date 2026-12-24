@@ -18,8 +18,11 @@ export function ContactForm() {
   const topicParam = searchParams.get("topic") ?? searchParams.get("service") ?? "";
   const sectorParam = searchParams.get("sector") ?? "";
 
-  const defaultHelpWith =
-    intentParam === "consultation" || sectorParam || topicParam
+  const isVolunteer = intentParam === "volunteer";
+
+  const defaultHelpWith = isVolunteer
+    ? "Volunteer Application"
+    : intentParam === "consultation" || sectorParam || topicParam
       ? "Free Consultation"
       : packageParam
         ? "Packages & Pricing"
@@ -77,7 +80,16 @@ export function ContactForm() {
 
       {topicParam && (
         <p className="rounded-md bg-forest/10 px-4 py-3 text-sm text-forest font-medium">
-          Enquiring about: <strong>{topicParam}</strong>
+          {isVolunteer ? "Applying for: " : "Enquiring about: "}
+          <strong>{topicParam}</strong>
+        </p>
+      )}
+
+      {isVolunteer && !topicParam && (
+        <p className="rounded-md bg-forest/10 px-4 py-3 text-sm text-forest font-medium">
+          Submitting a <strong>Volunteer Application</strong> — please mention
+          whether you are interested in Project Writing, Development of AI
+          Models, or both.
         </p>
       )}
 

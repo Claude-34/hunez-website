@@ -14,6 +14,24 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-forest/15 bg-cream/95 backdrop-blur-md shadow-sm">
+      <div className="bg-forest text-white">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-1.5 text-center text-[11px] sm:px-6 sm:text-xs lg:px-8">
+          <span className="inline-flex items-center gap-1.5 font-semibold">
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full bg-warm-light animate-pulse"
+            />
+            Now Hiring Volunteers: Project Writing &amp; Development of AI Models
+          </span>
+          <Link
+            href="/opportunities"
+            className="font-bold text-warm-light underline underline-offset-2 transition-colors hover:text-white whitespace-nowrap"
+          >
+            View Advert &amp; Apply →
+          </Link>
+        </div>
+      </div>
+
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2.5 sm:px-6 lg:px-8">
         <Logo size="md" showText showAcronym animate priority />
 

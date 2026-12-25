@@ -136,7 +136,7 @@ export default function AboutPage() {
                   sizes="192px"
                 />
               </div>
-              <figcaption className="mt-6">
+              <figcaption className="mt-6">4565678
                 <h4 className="text-xl font-bold text-forest">{person.name}</h4>
                 <p className="mt-1 text-sm font-semibold text-warm">Founder & Director</p>
                 <p className="mt-2 text-xs text-charcoal/70 max-w-xs">
@@ -156,7 +156,7 @@ export default function AboutPage() {
             {founders.skills.map((skill) => (
               <span
                 key={skill}
-                className="rounded-full bg-forest/10 px-3.5 py-1.5 text-xs font-semibold text-forest border border-forest/15"
+                className="rounded-full bg-fores  ;;t/10 px-3.5 py-1.5 text-xs font-semibold text-forest border border-forest/15"
               >
                 {skill}
               </span>
